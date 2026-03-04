@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Арзамасский филиал ННГУ | Дубровин Д.М. | Лабораторная 7-8</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f0f5fa 0%, #e6edf5 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Шапка */
+        .hero {
+            background: linear-gradient(135deg, #002244 0%, #1a3a6b 100%);
+            color: white;
+            padding: 40px 50px;
+            border-radius: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 25px 40px -15px rgba(0, 34, 68, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 30px;
+            font-size: 2rem;
+        }
+
+        .student-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 25px;
+            border-radius: 30px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .student-info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .student-info-item i {
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+
+        /* Сетка */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* Карточки */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            height: fit-content;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 50px rgba(0, 34, 68, 0.2);
+        }
+
+        .card-header {
+            background: linear-gradient(115deg, #002244 0%, #1f4a7a 100%);
+            color: white;
+            padding: 22px 25px;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-header h2 i {
+            font-size: 1.8rem;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            transition: background 0.2s;
+        }
+
+        .info-item:hover {
+            background: rgba(0, 34, 68, 0.02);
+        }
+
+        .info-icon {
+            width: 40px;
+            color: #002244;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-weight: 500;
+            color: #0f172a;
+            font-size: 1.05rem;
+        }
+
+        /* Расписание */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 20px;
+            margin-top: 15px;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 24px;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .schedule-pair {
+            font-weight: 700;
+            color: #002244;
+        }
+
+        .schedule-time {
+            color: #334155;
+        }
+
+        /* Микро-теги */
+        .micro-tag {
+            display: inline-block;
+            background: #e3eef9;
+            color: #002244;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            border: 1px solid #aac3df;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* Подвал */
+        .footer {
+            background: white;
+            border-radius: 30px;
+            padding: 30px 40px;
+            margin-top: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 34, 68, 0.1);
+        }
+
+        .signature {
+            font-weight: 600;
+            color: #002244;
+            background: #f0f7ff;
+            padding: 8px 20px;
+            border-radius: 40px;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .student-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ШАПКА С ВАШИМИ ДАННЫМИ -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1>
+                    <i class="fas fa-university"></i>
+                    Арзамасский филиал ННГУ
+                </h1>
+                <p style="font-size: 1.3rem; max-width: 700px; margin-bottom: 15px;">
+                    <i class="fas fa-map-pin" style="margin-right: 10px;"></i>607220, Нижегородская область, г. Арзамас, ул. Пландина, д. 24
+                </p>
+                
+                <!-- ВАША ПЕРСОНАЛЬНАЯ ИНФОРМАЦИЯ -->
+                <div class="student-info">
+                    <div class="student-info-item">
+                        <i class="fas fa-user-graduate"></i>
+                        <div>
+                            <div style="font-size: 0.9rem; opacity: 0.8;">Выполнил</div>
+                            <div style="font-weight: 700; font-size: 1.2rem;">Дубровин Д.М.</div>
+                        </div>
+                    </div>
+                    <div class="student-info-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <div style="font-size: 0.9rem; opacity: 0.8;">Группа</div>
+                            <div style="font-weight: 700; font-size: 1.2rem;">8422Б1ПИ1</div>
+                        </div>
+                    </div>
+                    <div class="student-info-item">
+                        <i class="fas fa-flask"></i>
+                        <div>
+                            <div style="font-size: 0.9rem; opacity: 0.8;">Лабораторная</div>
+                            <div style="font-weight: 700; font-size: 1.2rem;">№ 7-8</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <span class="micro-tag"><i class="fas fa-check-circle"></i> Приказ № 1493</span>
+                    <span class="micro-tag"><i class="fas fa-check-circle"></i> Микроразметка</span>
+                    <span class="micro-tag"><i class="fas fa-check-circle"></i> Адаптивный дизайн</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЕТКА КАРТОЧЕК -->
+        <div class="grid">
+            <!-- КАРТОЧКА 1: УЧРЕДИТЕЛЬ -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-gavel"></i> Учредитель (UchredLaw)</h2>
+                </div>
+                <div class="card-body">
+                    <ul itemscope itemtype="http://obrnadzor.gov.ru/microformats/UchredLaw" style="list-style: none;">
+                        <li class="info-item">
+                            <div class="info-icon"><i class="fas fa-building"></i></div>
+                            <div class="info-content">
+                                <div class="info-label">Наименование</div>
+                                <div class="info-value" itemprop="nameUchred">Министерство науки и высшего образования РФ</div>
+                            </div>
+                        </li>
+                        <li class="info-item">
+                            <div class="info-icon"><i class="fas fa-user-tie"></i></div>
+                            <div class="info-content">
+                                <div class="info-label">Руководитель</div>
+                                <div class="info-value" itemprop="fullnameUchred">Фальков Валерий Николаевич</div>
+                            </div>
+                        </li>
+                        <li class="info-item">
+                            <div class="info-icon"><i class="fas fa-map-pin"></i></div>
+                            <div class="info-content">
+                                <div class="info-label">Адрес учредителя</div>
+                                <div class="info-value" itemprop="addressUchred">125993, г. Москва, ул. Тверская, д. 11</div>
+                            </div>
+                        </li>
+                        <li class="info-item">
+                            <div class="info-icon"><i class="fas fa-phone"></i></div>
+                            <div class="info-content">
+                                <div class="info-label">Телефон</div>
+                                <div class="info-value" itemprop="telUchred">+7 (495) 547-13-16</div>
+                            </div>
+                        </li>
+                        <li class="info-item">
+                            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="info-content">
+                                <div class="info-label">Email</div>
+                                <div class="info-value" itemprop="mailUchred">info@minobrnauki.gov.ru</div>
+                            </div>
+                        </li>
+                        <li class="info-item">
+                            <div class="info-icon"><i class="fas fa-globe"></i></div>
+                            <div class="info-content">
+                                <div class="info-label">Сайт</div>
+                                <div class="info-value" itemprop="websiteUchred">https://minobrnauki.gov.ru</div>
+                            </div>
+                        </li>
+                    </ul>
+                    <div style="margin-top: 15px;">
+                        <span class="micro-tag"><i class="fas fa-tag"></i> itemscope UchredLaw</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 2: ОСНОВНЫЕ СВЕДЕНИЯ (АРЗАМАС) -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-school"></i> Основные сведения</h2>
+                </div>
+                <div class="card-body">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-calendar"></i></div>
+                        <div class="info-content">
+                            <div class="info-label">Дата создания</div>
+                            <div class="info-value" itemprop="RegDate">18 марта 1998 года</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+                        <div class="info-content">
+                            <div class="info-label">Место нахождения</div>
+                            <div class="info-value" itemprop="Address">607220, Нижегородская область, г. Арзамас, ул. Пландина, д. 24</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Режим работы с расписанием -->
+                    <div style="margin: 20px 0 10px;">
+                        <div class="info-label" style="margin-bottom: 12px;"><i class="fas fa-clock"></i> Режим работы (itemprop="WorkTime")</div>
+                        <div itemprop="WorkTime">
+                            <div style="background: #f0f7ff; border-radius: 20px; padding: 18px;">
+                                <p><i class="fas fa-play" style="color: #002244; font-size: 10px; margin-right: 8px;"></i>Учебный год: с 1 сентября</p>
+                                <p><i class="fas fa-play" style="color: #002244; font-size: 10px; margin-right: 8px;"></i>Занятия: шестидневная неделя</p>
+                                <p><i class="fas fa-play" style="color: #002244; font-size: 10px; margin-right: 8px;"></i>Начало занятий: по расписанию</p>
+                                
+                                <div style="margin-top: 15px;">
+                                    <p style="font-weight: 600; margin-bottom: 8px;">🔔 Расписание звонков:</p>
+                                    <div class="schedule-grid">
+                                        <div class="schedule-item"><span class="schedule-pair">1 пара</span> <span class="schedule-time">8:00 – 9:35</span></div>
+                                        <div class="schedule-item"><span class="schedule-pair">2 пара</span> <span class="schedule-time">9:45 – 11:20</span></div>
+                                        <div class="schedule-item"><span class="schedule-pair">3 пара</span> <span class="schedule-time">11:30 – 13:05</span></div>
+                                        <div class="schedule-item"><span class="schedule-pair">4 пара</span> <span class="schedule-time">13:30 – 15:05</span></div>
+                                        <div class="schedule-item"><span class="schedule-pair">5 пара</span> <span class="schedule-time">15:15 – 16:50</span></div>
+                                        <div class="schedule-item"><span class="schedule-pair">6 пара</span> <span class="schedule-time">17:00 – 18:35</span></div>
+                                        <div class="schedule-item"><span class="schedule-pair">7 пара</span> <span class="schedule-time">18:45 – 20:20</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="info-content">
+                            <div class="info-label">Телефон</div>
+                            <div class="info-value" itemprop="Telephone">+7 (83147) 9-76-54</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-at"></i></div>
+                        <div class="info-content">
+                            <div class="info-label">Email</div>
+                            <div class="info-value" itemprop="E-mail">arz@unn.ru</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <span class="micro-tag"><i class="fas fa-tag"></i> RegDate</span>
+                        <span class="micro-tag"><i class="fas fa-tag"></i> Address</span>
+                        <span class="micro-tag"><i class="fas fa-tag"></i> WorkTime</span>
+                        <span class="micro-tag"><i class="fas fa-tag"></i> Telephone</span>
+                        <span class="micro-tag"><i class="fas fa-tag"></i> E-mail</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 3: ФИЛИАЛ И РУКОВОДИТЕЛЬ -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-code-branch"></i> Филиал (FilInfo)</h2>
+                </div>
+                <div class="card-body">
+                    <ul itemscope itemtype="http://obrnadzor.gov.ru/microformats/FilInfo" style="list-style: none;">
+                        <li class="info-item">
+                            <div class="info-icon"><i class="fas fa-door-open"></i></div>
+                            <div class="info-content">
+                                <div class="info-label">Наименование филиала</div>
+                                <div class="info-value" itemprop="nameFil">Арзамасский филиал ННГУ им. Н.И. Лобачевского</div>
+                            </div>
+                        </li>
+                        <li class="info-item">
+                            <div class="info-icon"><i class="fas fa-map"></i></div>
+                            <div class="info-content">
+                                <div class="info-label">Адрес филиала</div>
+                                <div class="info-value" itemprop="addressFil">607220, Нижегородская обл., г. Арзамас, ул. Пландина, 24</div>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div style="margin-top: 25px;">
+                        <div style="font-weight: 600; color: #002244; margin-bottom: 15px;">Руководство филиала:</div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-user-tie"></i></div>
+                            <div class="info-content">
+                                <div class="info-label">Директор</div>
+                                <div class="info-value">Щелина Тамара Тимофеевна</div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-clock"></i></div>
+                            <div class="info-content">
+                                <div class="info-label">Часы приёма</div>
+                                <div class="info-value">Вторник, Четверг 14:00–17:00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <span class="micro-tag"><i class="fas fa-tag"></i> FilInfo (nameFil, addressFil)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК С ПОЯСНЕНИЕМ МИКРОРАЗМЕТКИ -->
+        <div style="background: linear-gradient(115deg, #ffffff, #f0f7ff); border-radius: 30px; padding: 30px; margin: 30px 0; border: 1px solid #aac3df;">
+            <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                <div style="background: #002244; width: 70px; height: 70px; border-radius: 35px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-code" style="color: white; font-size: 35px;"></i>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.8rem; font-weight: 600; color: #002244; margin-bottom: 5px;">Микроразметка выполнена</h3>
+                    <p style="font-size: 1.1rem; color: #1e293b;">Страница полностью соответствует Приказу № 1493 и методическим рекомендациям</p>
+                </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px;">
+                <span class="micro-tag"><i class="fas fa-check-circle" style="color: #002244;"></i> UchredLaw</span>
+                <span class="micro-tag"><i class="fas fa-check-circle" style="color: #002244;"></i> nameUchred, fullnameUchred</span>
+                <span class="micro-tag"><i class="fas fa-check-circle" style="color: #002244;"></i> addressUchred, telUchred</span>
+                <span class="micro-tag"><i class="fas fa-check-circle" style="color: #002244;"></i> RegDate, Address</span>
+                <span class="micro-tag"><i class="fas fa-check-circle" style="color: #002244;"></i> WorkTime (расписание)</span>
+                <span class="micro-tag"><i class="fas fa-check-circle" style="color: #002244;"></i> FilInfo</span>
+            </div>
+        </div>
+
+        <!-- ПОДВАЛ С ВАШЕЙ ПОДПИСЬЮ -->
+        <div class="footer">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <i class="fas fa-university" style="font-size: 36px; color: #002244;"></i>
+                <div>
+                    <div style="font-weight: 700; font-size: 1.3rem;">Арзамасский филиал ННГУ</div>
+                    <div style="color: #64748b;">Лабораторная работа № 7-8</div>
+                </div>
+            </div>
+            
+            <div class="signature">
+                <i class="fas fa-user"></i> Дубровин Д.М. | 8422Б1ПИ1
+            </div>
+            
+            <div style="color: #94a3b8;">
+                © 2026
+            </div>
+        </div>
+        
+        <!-- БЛОК СО ССЫЛКОЙ ДЛЯ ОТЧЁТА (ВСТАВЬТЕ СВОЮ ССЫЛКУ) -->
+        <div style="text-align: center; margin: 30px 0 10px; padding: 20px; background: #ffffff; border-radius: 60px; border: 2px solid #002244;">
+            <p style="font-size: 1.2rem;">
+                
+                
+    
+            <p style="color: #002244; margin-top: 10px;">
+                <i class="fas fa-check-circle"></i> Работу выполнил: Дубровин Д.М., группа 8422Б1ПИ1
+            </p>
+        </div>
+    </div>
+</body>
+</html>
